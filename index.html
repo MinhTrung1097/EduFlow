@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -91,6 +92,18 @@
                     <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
                         <i data-lucide="calendar-days" class="w-5 h-5"></i>
                         <span>Lịch dạy (Tháng / Tuần)</span>
+                    </button>
+                    <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                        <span>Kiểm soát Chi tiêu</span>
+                    </button>
+                    <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                        <span>Phân bổ & Tiết kiệm</span>
+                    </button>
+                    <button onclick="switchTab('debts')" data-tab="debts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i data-lucide="hand-coins" class="w-5 h-5"></i>
+                        <span>Quản lý Công nợ</span>
                     </button>
                 </nav>
             </div>
@@ -200,6 +213,36 @@
                             </div>
                             <p class="text-lg sm:text-2xl font-bold text-slate-900 mt-2 sm:mt-3 truncate" id="kpi-net">0 đ</p>
                             <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Thu nhập trừ chi tiêu</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Savings & Debt Overview Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div onclick="switchTab('budget')" class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 sm:p-5 rounded-2xl shadow-sm cursor-pointer hover:opacity-95 transition-opacity">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-emerald-100">Quỹ Tiết Kiệm Thực Tế</span>
+                                <i data-lucide="piggy-bank" class="w-5 h-5 text-emerald-200"></i>
+                            </div>
+                            <p class="text-xl sm:text-2xl font-bold mt-2 truncate" id="dash-savings-total">0 đ</p>
+                            <p class="text-[11px] text-emerald-100/90 mt-1">Tách biệt hoàn toàn khỏi chi tiêu • Bấm để điều chỉnh</p>
+                        </div>
+
+                        <div onclick="switchTab('debts')" class="bg-white p-4 sm:p-5 rounded-2xl border border-rose-200/80 shadow-2xs cursor-pointer hover:border-rose-300 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-rose-700">Tôi đang nợ người khác</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-600"></i>
+                            </div>
+                            <p class="text-lg sm:text-2xl font-bold text-rose-600 mt-2 truncate" id="dash-i-owe-total">0 đ</p>
+                            <p class="text-[11px] text-slate-400 mt-1" id="dash-i-owe-count">0 khoản chưa tất toán</p>
+                        </div>
+
+                        <div onclick="switchTab('debts')" class="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-2xs cursor-pointer hover:border-indigo-300 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-indigo-700">Người khác đang nợ tôi</span>
+                                <i data-lucide="arrow-down-left" class="w-4 h-4 text-indigo-600"></i>
+                            </div>
+                            <p class="text-lg sm:text-2xl font-bold text-indigo-600 mt-2 truncate" id="dash-owed-to-me-total">0 đ</p>
+                            <p class="text-[11px] text-slate-400 mt-1" id="dash-owed-to-me-count">0 khoản chưa thu hồi</p>
                         </div>
                     </div>
 
@@ -348,52 +391,50 @@
                     </div>
                 </section>
 
-                <!-- ==================== TAB 4: CALENDAR SCHEDULE (MONTH / WEEK) ==================== -->
-                <section id="tab-schedule" class="tab-content hidden fade-in space-y-5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- ==================== TAB 4: SCHEDULE CALENDAR (MONTH / WEEK) ==================== -->
+                <section id="tab-schedule" class="tab-content hidden fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Lịch dạy Tháng & Tuần</h2>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Bấm vào từng ngày trên lịch để xem lại nội dung đã dạy, đánh giá học sinh hoặc dời lịch dạy.</p>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Lịch dạy Chi tiết (Tháng / Tuần)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Xem toàn bộ buổi đã dạy, lịch cố định, buổi dời lịch và bấm vào từng ngày để thao tác.</p>
                         </div>
-
                         <div class="flex flex-wrap items-center gap-2">
-                            <!-- View Mode Switch -->
-                            <div class="inline-flex bg-slate-200/80 p-1 rounded-xl">
-                                <button onclick="setCalendarView('month')" id="btn-cal-month" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-2xs transition-all">Lịch Tháng</button>
-                                <button onclick="setCalendarView('week')" id="btn-cal-week" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">Lịch Tuần</button>
+                            <div class="inline-flex bg-slate-200/70 p-1 rounded-xl">
+                                <button id="btn-cal-month" onclick="setCalendarView('month')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-600 shadow-2xs transition-all">Tháng</button>
+                                <button id="btn-cal-week" onclick="setCalendarView('week')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">Tuần</button>
                             </div>
-
-                            <!-- Navigation Controls -->
-                            <div class="flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-2xs">
-                                <button onclick="navigateCalendar(-1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600" title="Kỳ trước">
-                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                                </button>
-                                <span id="calendar-period-title" class="px-3 text-xs sm:text-sm font-bold text-slate-800 min-w-[130px] text-center">Tháng 12/2026</span>
-                                <button onclick="navigateCalendar(1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600" title="Kỳ sau">
-                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                                </button>
-                                <button onclick="resetCalendarToday()" class="ml-1 px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg">Hôm nay</button>
-                            </div>
-
-                            <!-- Quick Reschedule Action -->
-                            <button onclick="openRescheduleModal()" class="px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm shadow-purple-200 flex items-center gap-1.5">
+                            <button onclick="openRescheduleModal()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shadow-purple-200">
                                 <i data-lucide="calendar-sync" class="w-4 h-4"></i>
-                                <span>Dời buổi / Dạy bù</span>
+                                <span>Dời buổi dạy</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Color Legend -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs bg-white px-4 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                        <span class="font-medium text-slate-500">Chú thích:</span>
-                        <span class="flex items-center gap-1.5 text-emerald-700 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã dạy</span>
-                        <span class="flex items-center gap-1.5 text-amber-700 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Dự kiến</span>
-                        <span class="flex items-center gap-1.5 text-purple-700 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Dời lịch / Dạy bù</span>
-                        <span class="flex items-center gap-1.5 text-indigo-700 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Lịch cố định</span>
+                    <!-- Calendar Navigation & Legend -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="navigateCalendar(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <h3 id="calendar-period-title" class="font-bold text-base sm:text-lg text-slate-900 min-w-[150px] text-center">Tháng 12/2026</h3>
+                            <button onclick="navigateCalendar(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="resetCalendarToday()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 ml-1">
+                                Hôm nay
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Đã dạy</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Dự kiến</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span> Dời lịch</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm border border-dashed border-indigo-400 bg-indigo-50"></span> Lịch cố định</span>
+                        </div>
                     </div>
 
-                    <!-- Month Calendar View -->
-                    <div id="month-calendar-wrapper" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                    <!-- Month Grid Wrapper -->
+                    <div id="month-calendar-wrapper" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
                         <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center py-2.5 text-xs font-bold text-slate-600">
                             <div>Thứ 2</div>
                             <div>Thứ 3</div>
@@ -401,13 +442,315 @@
                             <div>Thứ 5</div>
                             <div>Thứ 6</div>
                             <div>Thứ 7</div>
-                            <div class="text-rose-600">Chủ Nhật</div>
+                            <div class="text-rose-600">CN</div>
                         </div>
                         <div id="month-calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-100"></div>
                     </div>
 
-                    <!-- Week Calendar View -->
-                    <div id="week-calendar-wrapper" class="hidden grid grid-cols-1 md:grid-cols-7 gap-3"></div>
+                    <!-- Week Grid Wrapper -->
+                    <div id="week-calendar-wrapper" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3"></div>
+                </section>
+
+                <!-- ==================== TAB 5: DEDICATED EXPENSE TRACKER ==================== -->
+                <section id="tab-expenses" class="tab-content hidden fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kiểm soát Chi tiêu Cá nhân</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Phân tích chi tiêu theo danh mục và theo dõi lịch sử chi tiết từng giai đoạn.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex bg-slate-200/70 p-1 rounded-xl overflow-x-auto max-w-full">
+                                <button onclick="setExpenseTrackerPeriod('week')" data-exp-period="week" class="exp-period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600">Tuần</button>
+                                <button onclick="setExpenseTrackerPeriod('month')" data-exp-period="month" class="exp-period-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 shadow-2xs">Tháng</button>
+                                <button onclick="setExpenseTrackerPeriod('quarter')" data-exp-period="quarter" class="exp-period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600">Quý</button>
+                                <button onclick="setExpenseTrackerPeriod('year')" data-exp-period="year" class="exp-period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600">Năm</button>
+                                <button onclick="setExpenseTrackerPeriod('all')" data-exp-period="all" class="exp-period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600">Tất cả</button>
+                            </div>
+                            <button onclick="openExpenseModal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shadow-rose-200">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Thêm khoản chi</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 Period Comparison Cards -->
+                    <div id="expense-tracker-period-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+                    <!-- Category Breakdown & Detailed Ledger -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-4">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Tỷ trọng theo Danh mục</h3>
+                                <p class="text-xs text-slate-500 mt-0.5" id="exp-tracker-cat-subtitle">Trong tháng này</p>
+                            </div>
+                            <div id="expense-category-breakdown" class="space-y-3.5"></div>
+                        </div>
+
+                        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="font-bold text-slate-900 text-base">Nhật ký giao dịch chi tiêu</h3>
+                                <select id="exp-tracker-category-filter" onchange="renderExpenseTracker()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                    <option value="all">Tất cả danh mục</option>
+                                    <option value="Tài liệu & In ấn">Tài liệu & In ấn</option>
+                                    <option value="Đi lại & Xăng xe">Đi lại & Xăng xe</option>
+                                    <option value="Thiết bị & Phần mềm">Thiết bị & Phần mềm</option>
+                                    <option value="Ăn uống & Sinh hoạt">Ăn uống & Sinh hoạt</option>
+                                    <option value="Chi phí khác">Chi phí khác</option>
+                                </select>
+                            </div>
+                            <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="sticky top-0 bg-slate-50 z-10">
+                                        <tr class="text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
+                                            <th class="py-3 px-4 sm:px-5 font-medium">Ngày</th>
+                                            <th class="py-3 px-4 sm:px-5 font-medium">Danh mục</th>
+                                            <th class="py-3 px-4 sm:px-5 font-medium">Nội dung</th>
+                                            <th class="py-3 px-4 sm:px-5 font-medium text-right">Số tiền</th>
+                                            <th class="py-3 px-4 sm:px-5 font-medium text-center">Xóa</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="exp-tracker-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 6: BUDGET ALLOCATION & SAVINGS ==================== -->
+                <section id="tab-budget" class="tab-content hidden fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Phân bổ Chi tiêu & Quỹ Tiết kiệm</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tính toán nguồn tiền đầu tháng, phân bổ chi tiêu tuần/ngoài và trích lập quỹ tiết kiệm độc lập.</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-2xs self-start">
+                            <label class="text-xs font-semibold text-slate-600">Kỳ lập kế hoạch:</label>
+                            <input type="month" id="budget-month-picker" onchange="onBudgetMonthChange()" class="text-xs sm:text-sm font-bold text-indigo-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Independent Savings Vault Card -->
+                    <div class="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-50 text-xs font-semibold">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    <span>Mục Tiết Kiệm Độc Lập (Không bị trừ bởi chi tiêu hàng ngày)</span>
+                                </div>
+                                <p class="text-2xl sm:text-4xl font-bold tracking-tight pt-1" id="savings-vault-balance">0 đ</p>
+                                <p class="text-xs text-emerald-100">Số tiền tiết kiệm thực tế bạn đang nắm giữ sau khi đã chốt riêng mỗi tháng.</p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 bg-white/10 p-3 rounded-xl border border-white/15">
+                                <input type="number" id="savings-direct-input" step="50000" placeholder="Nhập số tiền (VNĐ)..." class="px-3 py-2 rounded-lg text-slate-900 text-xs sm:text-sm font-semibold w-44 focus:outline-none">
+                                <button type="button" onclick="adjustSavingsVault('add')" class="px-3 py-2 bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-bold rounded-lg transition-colors">+ Cộng thêm</button>
+                                <button type="button" onclick="adjustSavingsVault('sub')" class="px-3 py-2 bg-rose-500/90 hover:bg-rose-600 text-white text-xs font-bold rounded-lg transition-colors">- Rút ra</button>
+                                <button type="button" onclick="adjustSavingsVault('set')" class="px-3 py-2 bg-slate-900/70 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition-colors">Đặt lại số dư</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Budget Allocation Flow -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Step-by-Step Inputs -->
+                        <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-5">
+                            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+                                <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
+                                <span>Bảng tính Phân bổ Nguồn tiền Tháng <span id="budget-form-month-label"></span></span>
+                            </h3>
+
+                            <!-- Step 1: Total Available Funds -->
+                            <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-3">
+                                <p class="text-xs font-bold text-indigo-900 uppercase tracking-wider">Bước 1: Tổng nguồn tiền hiện có</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Số tiền còn trong tài khoản đầu tháng *</label>
+                                        <input type="number" id="budget-initial-balance" step="50000" min="0" oninput="recalcBudgetPlan()" placeholder="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Thu nhập trong tháng (Tự cộng từ buổi dạy)</label>
+                                        <div class="flex items-center gap-2">
+                                            <input type="number" id="budget-monthly-income" step="50000" min="0" oninput="recalcBudgetPlan()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-emerald-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                            <button type="button" onclick="syncIncomeFromSessions()" title="Lấy tự động từ các buổi đã dạy trong tháng" class="p-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shrink-0">
+                                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-indigo-200/60 text-xs sm:text-sm">
+                                    <span class="font-medium text-slate-700">Tổng số tiền bạn có cho tháng:</span>
+                                    <span class="font-bold text-indigo-700 text-base" id="budget-total-available">0 đ</span>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Weekly & Extra Planned Expenses -->
+                            <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-100 space-y-3">
+                                <p class="text-xs font-bold text-amber-900 uppercase tracking-wider">Bước 2: Nhập Chi tiêu dự kiến</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Chi dự kiến / 1 tuần *</label>
+                                        <input type="number" id="budget-weekly-plan" step="50000" min="0" oninput="recalcBudgetPlan()" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Số tuần trong tháng</label>
+                                        <input type="number" id="budget-weeks-count" step="0.5" min="1" max="5" value="4" oninput="recalcBudgetPlan()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Chi tiêu ngoài khác (nhập tay)</label>
+                                        <input type="number" id="budget-extra-base" step="50000" min="0" oninput="recalcBudgetPlan()" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/60 text-xs">
+                                    <span class="text-slate-600">Tổng chi tuần (<span id="budget-weekly-total-label">0 đ</span>) + Chi ngoài gốc (<span id="budget-extra-base-label">0 đ</span>)</span>
+                                    <span class="font-bold text-slate-900 text-sm">Số dư còn lại: <span class="text-emerald-700" id="budget-remaining-before-savings">0 đ</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Savings Allocation & Auto-Overflow to Extra Expenses -->
+                            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-xs font-bold text-emerald-900 uppercase tracking-wider">Bước 3: Trích tiền chuyển vào Mục Tiết Kiệm</p>
+                                    <span class="text-[11px] font-medium text-emerald-700">Phần dư còn lại tự cộng vào Chi tiêu ngoài</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Số tiền chuyển vào Tiết kiệm tháng này *</label>
+                                        <input type="number" id="budget-savings-transfer" step="50000" min="0" oninput="recalcBudgetPlan()" placeholder="0" class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 text-sm font-bold text-emerald-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <button type="button" onclick="commitMonthlySavingsToVault()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-2xs transition-colors flex items-center justify-center gap-1.5">
+                                            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                                            <span id="btn-commit-savings-label">Chốt & Cộng vào Quỹ Tiết Kiệm</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-emerald-800" id="budget-savings-status-note">Nhập số tiền bạn muốn cất vào tiết kiệm từ phần số dư ở Bước 2.</p>
+                            </div>
+
+                            <div class="flex justify-end gap-2 pt-1">
+                                <button type="button" onclick="saveCurrentMonthBudget(true)" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm">
+                                    Lưu kế hoạch phân bổ tháng này
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Final Allocation Breakdown & Real vs Planned Tracking -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-4">
+                                <h3 class="font-bold text-slate-900 text-base">Kết quả Phân bổ Ngân sách Tháng</h3>
+
+                                <div class="space-y-3 text-xs sm:text-sm">
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-bold text-slate-800">1. Ngân sách Chi tiêu Tuần</p>
+                                            <p class="text-[11px] text-slate-500" id="res-weekly-formula">0 đ/tuần × 4 tuần</p>
+                                        </div>
+                                        <span class="font-bold text-slate-900 text-base" id="res-weekly-budget">0 đ</span>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-bold text-amber-900">2. Dự kiến Chi tiêu Ngoài (Tổng)</p>
+                                            <p class="text-[11px] text-amber-700" id="res-extra-formula">Gốc 0 đ + Phần dư tự chuyển 0 đ</p>
+                                        </div>
+                                        <span class="font-bold text-amber-800 text-base" id="res-extra-budget">0 đ</span>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between">
+                                        <div>
+                                            <p class="font-bold text-emerald-900">3. Trích vào Mục Tiết Kiệm</p>
+                                            <p class="text-[11px] text-emerald-700">Tách riêng khỏi chi tiêu tháng</p>
+                                        </div>
+                                        <span class="font-bold text-emerald-700 text-base" id="res-savings-budget">0 đ</span>
+                                    </div>
+                                </div>
+
+                                <!-- Compare with Actual Expenses in this month -->
+                                <div class="pt-4 border-t border-slate-100 space-y-2">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-semibold text-slate-600">Tổng ngân sách được phép chi (Tuần + Ngoài):</span>
+                                        <span class="font-bold text-slate-900" id="res-total-spendable">0 đ</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="font-semibold text-slate-600">Thực tế đã chi trong tháng này:</span>
+                                        <span class="font-bold text-rose-600" id="res-actual-spent">0 đ</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="res-spend-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all" style="width: 0%"></div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 text-right" id="res-remaining-spendable">Còn được chi: 0 đ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 7: DEBT & RECEIVABLES TRACKER ==================== -->
+                <section id="tab-debts" class="tab-content hidden fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Quản lý Công nợ (Nợ & Cho vay)</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Theo dõi rõ ràng bạn đang nợ ai bao nhiêu và ai đang nợ bạn bao nhiêu.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="scanDebtsFromExpenses()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center gap-1.5">
+                                <i data-lucide="scan-search" class="w-4 h-4 text-amber-400"></i>
+                                <span>Quét từ Sổ Chi Tiêu</span>
+                            </button>
+                            <button onclick="openDebtModal('i_owe')" class="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shadow-rose-200">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Tôi nợ ai</span>
+                            </button>
+                            <button onclick="openDebtModal('owed_to_me')" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center gap-1.5 shadow-sm shadow-indigo-200">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Ai nợ tôi</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Debt KPI Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-rose-200/80 shadow-2xs">
+                            <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Tổng tôi đang nợ</span>
+                            <p class="text-2xl font-bold text-rose-600 mt-2" id="debt-kpi-i-owe">0 đ</p>
+                            <p class="text-xs text-slate-400 mt-1">Chưa thanh toán</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-indigo-200/80 shadow-2xs">
+                            <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">Tổng người khác nợ tôi</span>
+                            <p class="text-2xl font-bold text-indigo-600 mt-2" id="debt-kpi-owed-to-me">0 đ</p>
+                            <p class="text-xs text-slate-400 mt-1">Chưa thu hồi</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Chênh lệch Công nợ Ròng</span>
+                            <p class="text-2xl font-bold text-slate-900 mt-2" id="debt-kpi-net">0 đ</p>
+                            <p class="text-xs text-slate-400 mt-1">Khoản phải thu trừ khoản phải trả</p>
+                        </div>
+                    </div>
+
+                    <!-- Two Columns: I Owe vs Owed To Me -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span>Danh sách Tôi đang nợ</span>
+                                </h3>
+                                <span id="i-owe-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">0 khoản</span>
+                            </div>
+                            <div id="list-i-owe" class="space-y-3"></div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                    <span>Danh sách Ai đang nợ tôi</span>
+                                </h3>
+                                <span id="owed-to-me-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 khoản</span>
+                            </div>
+                            <div id="list-owed-to-me" class="space-y-3"></div>
+                        </div>
+                    </div>
                 </section>
 
             </div>
@@ -416,21 +759,33 @@
 
     <!-- Mobile Bottom Navigation Bar -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 flex items-center justify-around py-2 px-1 shadow-lg">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 text-slate-500 mobile-nav-active">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-            <span class="text-[11px] font-medium mt-1">Tổng quan</span>
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500 mobile-nav-active">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Tổng quan</span>
         </button>
-        <button onclick="switchTab('classes')" data-tab="classes" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 text-slate-500">
-            <i data-lucide="book-open" class="w-5 h-5"></i>
-            <span class="text-[11px] font-medium mt-1">Lớp học</span>
+        <button onclick="switchTab('classes')" data-tab="classes" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Lớp</span>
         </button>
-        <button onclick="switchTab('sessions')" data-tab="sessions" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 text-slate-500">
-            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-            <span class="text-[11px] font-medium mt-1">Buổi dạy</span>
+        <button onclick="switchTab('sessions')" data-tab="sessions" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Buổi dạy</span>
         </button>
-        <button onclick="switchTab('schedule')" data-tab="schedule" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 text-slate-500">
-            <i data-lucide="calendar-days" class="w-5 h-5"></i>
-            <span class="text-[11px] font-medium mt-1">Lịch dạy</span>
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Lịch</span>
+        </button>
+        <button onclick="switchTab('expenses')" data-tab="expenses" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Chi tiêu</span>
+        </button>
+        <button onclick="switchTab('budget')" data-tab="budget" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Tiết kiệm</span>
+        </button>
+        <button onclick="switchTab('debts')" data-tab="debts" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-1 text-slate-500">
+            <i data-lucide="hand-coins" class="w-4 h-4"></i>
+            <span class="text-[9px] font-medium mt-1">Công nợ</span>
         </button>
     </nav>
 
@@ -799,6 +1154,50 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 7: ADD / EDIT DEBT ==================== -->
+    <div id="modal-debt" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-900" id="modal-debt-title">Ghi nhận khoản nợ</h3>
+                <button onclick="closeModal('modal-debt')" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="form-debt" onsubmit="saveDebt(event)" class="p-5 space-y-4">
+                <input type="hidden" id="debt-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Loại công nợ *</label>
+                    <select id="debt-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="i_owe">Tôi đang nợ người khác (Phải trả)</option>
+                        <option value="owed_to_me">Người khác đang nợ tôi (Phải thu)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tên người liên quan *</label>
+                    <input type="text" id="debt-person" required placeholder="VD: Anh Minh, Bạn Lan, Phụ huynh em Huy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Số tiền (VNĐ) *</label>
+                        <input type="number" id="debt-amount" required min="1000" step="1000" placeholder="200000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày phát sinh *</label>
+                        <input type="date" id="debt-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nội dung / Lý do vay nợ *</label>
+                    <input type="text" id="debt-note" required placeholder="VD: Ứng tiền in tài liệu, vay tiền ăn trưa..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('modal-debt')" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-medium text-white shadow-sm">Lưu công nợ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL 6: CLASS DETAIL & STUDENT PROGRESS VIEW ==================== -->
     <div id="modal-class-detail" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200">
@@ -822,6 +1221,7 @@
         // ==================== STATE MANAGEMENT & INITIAL SEED DATA ====================
         const STORAGE_KEY = 'eduflow_manager_data_v2';
         let currentPeriod = 'month';
+        let expenseTrackerPeriod = 'month';
         let tempLinks = [];
         let tempFiles = [];
         let tempIndividualStudents = [];
@@ -856,153 +1256,12 @@
         }
 
         const defaultData = {
-            classes: [
-                {
-                    id: 'cls_1',
-                    name: 'Toán Nâng Cao 9A',
-                    subject: 'Toán Đại số & Hình học',
-                    classType: 'uniform',
-                    studentsCount: 3,
-                    feePerSession: 350000,
-                    status: 'active',
-                    schedule: [
-                        { day: 2, time: '18:00' },
-                        { day: 5, time: '19:30' }
-                    ],
-                    students: [
-                        { id: 'stu_u1', name: 'Minh Anh', subject: 'Toán 9', progress: 'Hàm số bậc nhất', fee: 0 },
-                        { id: 'stu_u2', name: 'Hoàng Nam', subject: 'Toán 9', progress: 'Hàm số bậc nhất', fee: 0 },
-                        { id: 'stu_u3', name: 'Thảo Vy', subject: 'Toán 9', progress: 'Hàm số bậc nhất', fee: 0 }
-                    ],
-                    notes: 'Lớp ôn thi vào 10 chuyên, học qua Zoom.'
-                },
-                {
-                    id: 'cls_2',
-                    name: 'Nhóm Gia sư 1-kèm-2 (Tiến độ riêng)',
-                    subject: 'Đa môn / Cá nhân hóa',
-                    classType: 'individual',
-                    studentsCount: 2,
-                    feePerSession: 500000,
-                    status: 'active',
-                    schedule: [
-                        { day: 3, time: '19:00' },
-                        { day: 6, time: '09:30' }
-                    ],
-                    students: [
-                        { id: 'stu_i1', name: 'Gia Huy (Lớp 8)', subject: 'Toán Hình 8', progress: 'Tứ giác & Đường trung bình', fee: 250000 },
-                        { id: 'stu_i2', name: 'Khánh Linh (Lớp 10)', subject: 'Tiếng Anh IELTS', progress: 'Writing Task 1 - Line Graph', fee: 250000 }
-                    ],
-                    notes: 'Mỗi bạn ngồi một góc bàn riêng, giáo viên kèm xoay vòng 90 phút.'
-                }
-            ],
-            sessions: [
-                {
-                    id: 'ses_1',
-                    classId: 'cls_1',
-                    date: getTodayStr(-2),
-                    time: '18:00',
-                    status: 'completed',
-                    fee: 350000,
-                    plannedContent: 'Ôn tập hệ thức lượng trong tam giác vuông và luyện 10 bài tập cơ bản.',
-                    actualContent: 'Đã dạy xong lý thuyết hệ thức lượng, chữa được 8/10 bài tập.',
-                    links: [
-                        { title: 'Phiếu bài tập Hệ thức lượng (Drive)', url: 'https://drive.google.com' }
-                    ],
-                    files: [],
-                    studentRecords: [
-                        { studentId: 'stu_u1', studentName: 'Minh Anh', attendance: 'present', evaluation: 'Làm bài nhanh, nắm chắc công thức.' },
-                        { studentId: 'stu_u2', studentName: 'Hoàng Nam', attendance: 'present', evaluation: 'Còn hay nhầm dấu khi biến đổi, cần luyện thêm.' },
-                        { studentId: 'stu_u3', studentName: 'Thảo Vy', attendance: 'late', evaluation: 'Vào muộn 10 phút nhưng tiếp thu tốt.' }
-                    ]
-                },
-                {
-                    id: 'ses_2',
-                    classId: 'cls_2',
-                    date: getTodayStr(-1),
-                    time: '19:00',
-                    status: 'completed',
-                    fee: 500000,
-                    plannedContent: 'Kèm riêng theo tiến độ từng bạn',
-                    actualContent: 'Hoàn thành mục tiêu tuần cho cả 2 bạn.',
-                    links: [],
-                    files: [],
-                    studentRecords: [
-                        {
-                            studentId: 'stu_i1',
-                            studentName: 'Gia Huy (Lớp 8)',
-                            attendance: 'present',
-                            fee: 250000,
-                            plannedContent: 'Chứng minh hình bình hành & hình chữ nhật',
-                            actualContent: 'Đã làm xong 5 bài chứng minh hình bình hành',
-                            evaluation: 'Tư duy hình học tiến bộ rõ, tự vẽ hình phụ được.',
-                            link: 'https://drive.google.com'
-                        },
-                        {
-                            studentId: 'stu_i2',
-                            studentName: 'Khánh Linh (Lớp 10)',
-                            attendance: 'present',
-                            fee: 250000,
-                            plannedContent: 'Từ vựng mô tả xu hướng tăng/giảm Writing Task 1',
-                            actualContent: 'Viết hoàn chỉnh mở bài và Overview cho 2 biểu đồ đường',
-                            evaluation: 'Dùng từ vựng đa dạng, cần chú ý thì quá khứ đơn.',
-                            link: ''
-                        }
-                    ]
-                },
-                {
-                    id: 'ses_3',
-                    classId: 'cls_2',
-                    date: getTodayStr(2),
-                    time: '10:00',
-                    status: 'planned',
-                    fee: 500000,
-                    isRescheduled: true,
-                    originalDate: getTodayStr(1),
-                    rescheduleReason: 'Gia Huy bận thi học kỳ ở trường nên dời sang sáng hôm sau',
-                    plannedContent: 'Tiếp tục lộ trình cá nhân',
-                    actualContent: '',
-                    links: [],
-                    files: [],
-                    studentRecords: [
-                        {
-                            studentId: 'stu_i1',
-                            studentName: 'Gia Huy (Lớp 8)',
-                            attendance: 'present',
-                            fee: 250000,
-                            plannedContent: 'Luyện tập hình thoi và hình vuông',
-                            actualContent: '',
-                            evaluation: '',
-                            link: ''
-                        },
-                        {
-                            studentId: 'stu_i2',
-                            studentName: 'Khánh Linh (Lớp 10)',
-                            attendance: 'present',
-                            fee: 250000,
-                            plannedContent: 'Chữa chi tiết Body 1 & Body 2 bài Line Graph',
-                            actualContent: '',
-                            evaluation: '',
-                            link: ''
-                        }
-                    ]
-                }
-            ],
-            expenses: [
-                {
-                    id: 'exp_1',
-                    date: getTodayStr(-3),
-                    category: 'Tài liệu & In ấn',
-                    amount: 85000,
-                    note: 'In tài liệu bài tập riêng cho Gia Huy & Khánh Linh'
-                },
-                {
-                    id: 'exp_2',
-                    date: getTodayStr(-1),
-                    category: 'Đi lại & Xăng xe',
-                    amount: 60000,
-                    note: 'Đổ xăng đi dạy gia sư'
-                }
-            ]
+            classes: [],
+            sessions: [],
+            expenses: [],
+            savingsTotal: 0,
+            monthlyBudgets: {},
+            debts: []
         };
 
         let appData = loadData();
@@ -1028,6 +1287,9 @@
                     ...s
                 }));
                 parsed.expenses = parsed.expenses || [];
+                parsed.savingsTotal = Number(parsed.savingsTotal) || 0;
+                parsed.monthlyBudgets = parsed.monthlyBudgets || {};
+                parsed.debts = parsed.debts || [];
                 return parsed;
             } catch (e) {
                 console.error('Lỗi đọc dữ liệu:', e);
@@ -1088,7 +1350,8 @@
         // ==================== NAVIGATION ====================
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const targetTab = document.getElementById(`tab-${tabName}`);
+            if (targetTab) targetTab.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.tab === tabName) btn.classList.add('tab-active');
@@ -1107,6 +1370,9 @@
                 renderSessions();
             }
             if (tabName === 'schedule') renderCalendarView();
+            if (tabName === 'expenses') renderExpenseTracker();
+            if (tabName === 'budget') renderBudgetPlanner();
+            if (tabName === 'debts') renderDebts();
 
             lucide.createIcons();
         }
@@ -1185,6 +1451,24 @@
             const netEl = document.getElementById('kpi-net');
             netEl.textContent = formatCurrency(stats.net);
             netEl.className = `text-lg sm:text-2xl font-bold mt-2 sm:mt-3 truncate ${stats.net >= 0 ? 'text-slate-900' : 'text-rose-600'}`;
+
+            // Update Savings & Debts overview cards
+            const savEl = document.getElementById('dash-savings-total');
+            if (savEl) savEl.textContent = formatCurrency(appData.savingsTotal || 0);
+
+            const activeDebts = (appData.debts || []).filter(d => !d.settled);
+            const iOweList = activeDebts.filter(d => d.type === 'i_owe');
+            const owedToMeList = activeDebts.filter(d => d.type === 'owed_to_me');
+            const iOweSum = iOweList.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const owedToMeSum = owedToMeList.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+
+            const dashIOweEl = document.getElementById('dash-i-owe-total');
+            if (dashIOweEl) {
+                dashIOweEl.textContent = formatCurrency(iOweSum);
+                document.getElementById('dash-i-owe-count').textContent = `${iOweList.length} khoản chưa tất toán`;
+                document.getElementById('dash-owed-to-me-total').textContent = formatCurrency(owedToMeSum);
+                document.getElementById('dash-owed-to-me-count').textContent = `${owedToMeList.length} khoản chưa thu hồi`;
+            }
 
             // Multi-Period Summary Matrix
             const periods = [
@@ -1331,9 +1615,11 @@
                 note: document.getElementById('expense-note').value.trim()
             };
             appData.expenses.push(newExp);
+            autoDetectDebtFromExpense(newExp);
             saveData();
             closeModal('modal-expense');
             renderDashboard();
+            renderExpenseTracker();
             showToast('Đã thêm khoản chi tiêu mới!');
         }
 
@@ -1341,78 +1627,169 @@
             appData.expenses = appData.expenses.filter(e => e.id !== id);
             saveData();
             renderDashboard();
+            renderExpenseTracker();
             showToast('Đã xóa khoản chi tiêu.', 'info');
         }
 
-        // ==================== TAB 2: CLASSES & DAY-TIME SCHEDULE ====================
+        // ==================== TAB 5: DEDICATED EXPENSE TRACKER ====================
+        function setExpenseTrackerPeriod(period) {
+            expenseTrackerPeriod = period;
+            document.querySelectorAll('.exp-period-btn').forEach(btn => {
+                if (btn.dataset.expPeriod === period) {
+                    btn.className = 'exp-period-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 shadow-2xs';
+                } else {
+                    btn.className = 'exp-period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600';
+                }
+            });
+            renderExpenseTracker();
+        }
+
+        function renderExpenseTracker() {
+            const periodDefs = [
+                { key: 'week', label: 'Chi Tuần này', sub: 'Thứ 2 - Chủ Nhật' },
+                { key: 'month', label: 'Chi Tháng này', sub: `Tháng ${new Date().getMonth() + 1}/${new Date().getFullYear()}` },
+                { key: 'quarter', label: 'Chi Quý này', sub: `Quý ${Math.floor(new Date().getMonth() / 3) + 1}/${new Date().getFullYear()}` },
+                { key: 'year', label: 'Chi Năm nay', sub: `Năm ${new Date().getFullYear()}` }
+            ];
+
+            const cardsContainer = document.getElementById('expense-tracker-period-cards');
+            if (cardsContainer) {
+                cardsContainer.innerHTML = periodDefs.map(p => {
+                    const st = calculatePeriodStats(p.key);
+                    const isSelected = expenseTrackerPeriod === p.key;
+                    return `
+                        <div onclick="setExpenseTrackerPeriod('${p.key}')" class="p-4 sm:p-5 rounded-2xl border ${isSelected ? 'border-rose-400 bg-rose-50/40 ring-2 ring-rose-100' : 'border-slate-200/80 bg-white hover:border-rose-200'} shadow-2xs cursor-pointer transition-all">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-600">${p.label}</span>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-100/70 text-rose-700">${st.expensesList.length} khoản</span>
+                            </div>
+                            <p class="text-lg sm:text-2xl font-bold text-rose-600 mt-2 truncate">-${formatCurrency(st.expense)}</p>
+                            <p class="text-[11px] text-slate-400 mt-1">${p.sub} • Còn ròng ${formatCurrency(st.net)}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const catFilter = document.getElementById('exp-tracker-category-filter')?.value || 'all';
+            const periodExpenses = expenseTrackerPeriod === 'all'
+                ? [...appData.expenses]
+                : appData.expenses.filter(e => isDateInPeriod(e.date, expenseTrackerPeriod));
+
+            const periodLabelsMap = {
+                week: 'Trong tuần này',
+                month: 'Trong tháng này',
+                quarter: 'Trong quý này',
+                year: 'Trong năm nay',
+                all: 'Toàn bộ lịch sử'
+            };
+            const subEl = document.getElementById('exp-tracker-cat-subtitle');
+            if (subEl) subEl.textContent = periodLabelsMap[expenseTrackerPeriod] || '';
+
+            const totalInPeriod = periodExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            const catMap = {};
+            periodExpenses.forEach(e => {
+                catMap[e.category] = (catMap[e.category] || 0) + (Number(e.amount) || 0);
+            });
+            const sortedCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+            const catContainer = document.getElementById('expense-category-breakdown');
+            if (catContainer) {
+                if (sortedCats.length === 0) {
+                    catContainer.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Chưa có dữ liệu chi tiêu trong kỳ này.</p>`;
+                } else {
+                    catContainer.innerHTML = sortedCats.map(([cat, amt]) => {
+                        const pct = totalInPeriod > 0 ? Math.round((amt / totalInPeriod) * 100) : 0;
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-700 truncate">${escapeHTML(cat)}</span>
+                                    <span class="font-bold text-rose-600 whitespace-nowrap">${formatCurrency(amt)} (${pct}%)</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-rose-500 rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const visibleExpenses = periodExpenses
+                .filter(e => catFilter === 'all' || e.category === catFilter)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const tbody = document.getElementById('exp-tracker-table-body');
+            if (tbody) {
+                if (visibleExpenses.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-xs text-slate-400">Không có khoản chi tiêu nào khớp bộ lọc.</td></tr>`;
+                } else {
+                    tbody.innerHTML = visibleExpenses.map(e => `
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="py-3 px-4 sm:px-5 text-slate-600 whitespace-nowrap">${formatDateVN(e.date)}</td>
+                            <td class="py-3 px-4 sm:px-5">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHTML(e.category)}</span>
+                            </td>
+                            <td class="py-3 px-4 sm:px-5 font-medium text-slate-900">${escapeHTML(e.note)}</td>
+                            <td class="py-3 px-4 sm:px-5 text-right font-bold text-rose-600 whitespace-nowrap">-${formatCurrency(e.amount)}</td>
+                            <td class="py-3 px-4 sm:px-5 text-center">
+                                <button onclick="deleteExpense('${e.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== TAB 2: CLASSES RENDERING & HELPERS ====================
         function getEffectiveClassFee(cls) {
-            if (cls.classType === 'individual' && cls.students && cls.students.length > 0) {
-                const sum = cls.students.reduce((acc, st) => acc + (Number(st.fee) || 0), 0);
-                return sum > 0 ? sum : (Number(cls.feePerSession) || 0);
+            if (!cls) return 0;
+            if (cls.classType === 'individual') {
+                return (cls.students || []).reduce((sum, s) => sum + (Number(s.fee) || 0), 0) || Number(cls.feePerSession) || 0;
             }
             return Number(cls.feePerSession) || 0;
         }
 
         function formatScheduleList(schedule) {
             if (!schedule || schedule.length === 0) return 'Chưa đặt lịch cố định';
-            return schedule
-                .slice()
-                .sort((a, b) => (a.day === 0 ? 7 : a.day) - (b.day === 0 ? 7 : b.day))
-                .map(s => `${DAY_NAMES[s.day]}${s.time ? ` (${s.time})` : ''}`)
-                .join(', ');
+            return schedule.map(s => `${DAY_NAMES[s.day]}${s.time ? ` (${s.time})` : ''}`).join(', ');
         }
 
         function renderClasses() {
             const grid = document.getElementById('classes-grid');
+            if (!grid) return;
+
             if (appData.classes.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-                        <p class="text-slate-600 font-medium">Bạn chưa tạo lớp học nào</p>
-                        <button onclick="openClassModal()" class="mt-3 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-xl">+ Tạo lớp đầu tiên</button>
+                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900">Chưa có lớp học nào</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Bấm "Thêm lớp mới" để tạo lớp đồng tiến độ hoặc lớp cá nhân hóa kèm giờ dạy từng thứ trong tuần.</p>
                     </div>
                 `;
+                lucide.createIcons();
                 return;
             }
 
             grid.innerHTML = appData.classes.map(cls => {
                 const isIndividual = cls.classType === 'individual';
-                const completedCount = appData.sessions.filter(s => s.classId === cls.id && s.status === 'completed').length;
-                const plannedCount = appData.sessions.filter(s => s.classId === cls.id && s.status === 'planned').length;
-                const totalFee = getEffectiveClassFee(cls);
-                const studentCount = isIndividual ? (cls.students?.length || 0) : (cls.studentsCount || 0);
-
-                const scheduleBadges = (cls.schedule && cls.schedule.length > 0)
-                    ? cls.schedule
-                        .slice()
-                        .sort((a, b) => (a.day === 0 ? 7 : a.day) - (b.day === 0 ? 7 : b.day))
-                        .map(s => `<span class="px-2 py-1 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">${DAY_NAMES[s.day]} • ${s.time || '--:--'}</span>`)
-                        .join('')
-                    : `<span class="text-xs text-slate-400 italic">Chưa đặt lịch cố định</span>`;
-
-                const studentPreview = isIndividual
-                    ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
-                        <p class="text-[11px] font-semibold text-purple-700 uppercase tracking-wider">Học sinh & Tiến độ riêng:</p>
-                        ${(cls.students || []).map(st => `
-                            <div class="flex items-center justify-between text-xs bg-purple-50/60 px-2.5 py-1.5 rounded-lg">
-                                <span class="font-medium text-slate-800 truncate">${escapeHTML(st.name)}</span>
-                                <span class="text-[11px] text-purple-700 truncate max-w-[55%]">${escapeHTML(st.subject || st.progress || 'Cá nhân hóa')}</span>
-                            </div>
-                        `).join('')}
-                       </div>`
-                    : (cls.students && cls.students.length > 0
-                        ? `<p class="text-xs text-slate-500 mt-2 truncate"><span class="font-medium">Học sinh:</span> ${cls.students.map(s => escapeHTML(s.name)).join(', ')}</p>`
-                        : '');
+                const fee = getEffectiveClassFee(cls);
+                const sessionsCount = appData.sessions.filter(s => s.classId === cls.id && s.status === 'completed').length;
 
                 return `
-                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
-                        <div class="p-5">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="flex flex-wrap gap-1.5">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cls.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
-                                        ${cls.status === 'active' ? 'Đang dạy' : 'Đã nghỉ / Tạm dừng'}
-                                    </span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isIndividual ? 'bg-purple-100 text-purple-800' : 'bg-indigo-50 text-indigo-700'}">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isIndividual ? 'bg-purple-100 text-purple-800' : 'bg-indigo-100 text-indigo-800'}">
                                         ${isIndividual ? 'Cá nhân hóa' : 'Đồng tiến độ'}
+                                    </span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${cls.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                                        ${cls.status === 'active' ? 'Đang dạy' : 'Tạm dừng'}
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1">
@@ -1425,105 +1802,429 @@
                                 </div>
                             </div>
 
-                            <h3 onclick="viewClassDetail('${cls.id}')" class="font-bold text-lg text-slate-900 mt-3 hover:text-indigo-600 cursor-pointer transition-colors">${escapeHTML(cls.name)}</h3>
-                            <p class="text-xs font-medium text-slate-500 mt-0.5">${escapeHTML(cls.subject)}</p>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">${escapeHTML(cls.name)}</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">${escapeHTML(cls.subject)}</p>
+                            </div>
 
-                            <div class="mt-4 space-y-2.5 text-xs text-slate-600">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="users" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                                    <span>Sĩ số: <strong class="text-slate-900">${studentCount} bạn</strong></span>
+                            <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-slate-400 block">Học phí / buổi</span>
+                                    <span class="font-bold text-emerald-600 text-sm">${formatCurrency(fee)}</span>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="banknote" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                                    <span>Học phí: <strong class="text-emerald-600">${formatCurrency(totalFee)}</strong> / buổi</span>
-                                </div>
-                                <div class="pt-1">
-                                    <div class="flex flex-wrap gap-1.5">${scheduleBadges}</div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-slate-400 block">Sĩ số & Đã dạy</span>
+                                    <span class="font-bold text-slate-800 text-sm">${cls.studentsCount || 1} HS • ${sessionsCount} buổi</span>
                                 </div>
                             </div>
 
-                            ${studentPreview}
+                            <div class="text-xs text-slate-600 bg-indigo-50/40 p-2.5 rounded-xl border border-indigo-100/70">
+                                <span class="font-semibold text-indigo-900 block mb-0.5">Lịch học cố định:</span>
+                                <span>${escapeHTML(formatScheduleList(cls.schedule))}</span>
+                            </div>
                         </div>
 
-                        <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-500">Đã dạy <strong class="text-slate-800">${completedCount}</strong> • Dự kiến <strong class="text-amber-600">${plannedCount}</strong></span>
-                            <button onclick="viewClassDetail('${cls.id}')" class="font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-                                <span>Chi tiết</span>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <button onclick="viewClassDetail('${cls.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+                                Hồ sơ & Tiến độ
+                            </button>
+                            <button onclick="openSessionModal('completed', null, null, '${cls.id}')" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                                + Ghi buổi dạy
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleClassTypeFields() {
+            const type = document.querySelector('input[name="class-type"]:checked')?.value || 'uniform';
+            const uniBox = document.getElementById('uniform-class-fields');
+            const indBox = document.getElementById('individual-class-fields');
+            if (type === 'individual') {
+                uniBox.classList.add('hidden');
+                indBox.classList.remove('hidden');
+                if (tempIndividualStudents.length === 0) addStudentRowToClass();
+            } else {
+                indBox.classList.add('hidden');
+                uniBox.classList.remove('hidden');
+            }
         }
 
         function renderDayScheduleRows(existingSchedule = []) {
             const container = document.getElementById('day-schedule-rows');
-            const scheduleMap = {};
-            (existingSchedule || []).forEach(item => {
-                scheduleMap[item.day] = item.time || '19:30';
-            });
-
-            container.innerHTML = ORDERED_DAYS.map(dayNum => {
-                const isChecked = Object.prototype.hasOwnProperty.call(scheduleMap, dayNum);
-                const timeVal = scheduleMap[dayNum] || '19:30';
+            container.innerHTML = ORDERED_DAYS.map(d => {
+                const found = existingSchedule.find(s => Number(s.day) === d);
+                const checked = !!found;
+                const timeVal = found ? (found.time || '19:30') : '19:30';
                 return `
-                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isChecked ? 'border-indigo-300 bg-white' : 'border-slate-200/80 bg-white/60'} transition-colors">
-                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none flex-1">
-                            <input type="checkbox" name="day-check" value="${dayNum}" ${isChecked ? 'checked' : ''} onchange="toggleDayTimeInput(${dayNum})" class="rounded text-indigo-600 focus:ring-indigo-500">
-                            <span>${DAY_NAMES[dayNum]}</span>
+                    <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200">
+                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                            <input type="checkbox" name="day-check" value="${d}" ${checked ? 'checked' : ''} class="rounded text-indigo-600 focus:ring-indigo-500">
+                            <span>${DAY_NAMES[d]}</span>
                         </label>
-                        <input type="time" id="day-time-${dayNum}" value="${timeVal}" ${isChecked ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-800 disabled:opacity-40 disabled:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input type="time" id="day-time-${d}" value="${timeVal}" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50">
                     </div>
                 `;
             }).join('');
-        }
-
-        function toggleDayTimeInput(dayNum) {
-            const cb = document.querySelector(`input[name="day-check"][value="${dayNum}"]`);
-            const timeInput = document.getElementById(`day-time-${dayNum}`);
-            if (cb && timeInput) {
-                timeInput.disabled = !cb.checked;
-                const row = cb.closest('div');
-                if (cb.checked) {
-                    row.classList.remove('border-slate-200/80', 'bg-white/60');
-                    row.classList.add('border-indigo-300', 'bg-white');
-                } else {
-                    row.classList.add('border-slate-200/80', 'bg-white/60');
-                    row.classList.remove('border-indigo-300', 'bg-white');
-                }
-            }
         }
 
         function applyDefaultTimeToChecked(timeStr) {
             ORDERED_DAYS.forEach(d => {
                 const cb = document.querySelector(`input[name="day-check"][value="${d}"]`);
                 const ti = document.getElementById(`day-time-${d}`);
-                if (cb && cb.checked && ti) {
-                    ti.value = timeStr;
-                }
+                if (cb && cb.checked && ti) ti.value = timeStr;
             });
-            showToast(`Đã áp dụng giờ ${timeStr} cho các thứ đã chọn`, 'info');
         }
 
-        function toggleClassTypeFields() {
-            const type = document.querySelector('input[name="class-type"]:checked').value;
-            const uniformEl = document.getElementById('uniform-class-fields');
-            const indivEl = document.getElementById('individual-class-fields');
+        // ==================== TAB 6: BUDGET ALLOCATION & SAVINGS VAULT ====================
+        function getCurrentMonthKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
 
-            if (type === 'individual') {
-                uniformEl.classList.add('hidden');
-                indivEl.classList.remove('hidden');
-                if (tempIndividualStudents.length === 0) {
-                    addStudentRowToClass();
-                }
+        function getMonthTeachingIncome(monthKey) {
+            return appData.sessions
+                .filter(s => s.status === 'completed' && s.date && s.date.startsWith(monthKey))
+                .reduce((sum, s) => sum + (Number(s.fee) || 0), 0);
+        }
+
+        function getMonthActualExpense(monthKey) {
+            return appData.expenses
+                .filter(e => e.date && e.date.startsWith(monthKey))
+                .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        }
+
+        function renderBudgetPlanner() {
+            const picker = document.getElementById('budget-month-picker');
+            if (!picker.value) picker.value = getCurrentMonthKey();
+            const monthKey = picker.value;
+
+            document.getElementById('savings-vault-balance').textContent = formatCurrency(appData.savingsTotal || 0);
+            document.getElementById('budget-form-month-label').textContent = monthKey.split('-').reverse().join('/');
+
+            const existing = appData.monthlyBudgets[monthKey];
+            const autoIncome = getMonthTeachingIncome(monthKey);
+
+            document.getElementById('budget-initial-balance').value = existing ? existing.initialBalance : 0;
+            document.getElementById('budget-monthly-income').value = existing ? existing.monthlyIncome : autoIncome;
+            document.getElementById('budget-weekly-plan').value = existing ? existing.weeklyPlan : 0;
+            document.getElementById('budget-weeks-count').value = existing ? existing.weeksCount : 4;
+            document.getElementById('budget-extra-base').value = existing ? existing.extraBase : 0;
+            document.getElementById('budget-savings-transfer').value = existing ? existing.savingsTransfer : 0;
+
+            const btnCommit = document.getElementById('btn-commit-savings-label');
+            if (existing && existing.savingsCommitted) {
+                btnCommit.textContent = `Đã chốt (${formatCurrency(existing.committedAmount || 0)}) - Cập nhật lại`;
             } else {
-                uniformEl.classList.remove('hidden');
-                indivEl.classList.add('hidden');
+                btnCommit.textContent = 'Chốt & Cộng vào Quỹ Tiết Kiệm';
             }
+
+            recalcBudgetPlan();
             lucide.createIcons();
         }
 
+        function onBudgetMonthChange() {
+            renderBudgetPlanner();
+        }
+
+        function syncIncomeFromSessions() {
+            const monthKey = document.getElementById('budget-month-picker').value || getCurrentMonthKey();
+            const inc = getMonthTeachingIncome(monthKey);
+            document.getElementById('budget-monthly-income').value = inc;
+            recalcBudgetPlan();
+            showToast(`Đã cập nhật thu nhập tháng ${monthKey}: ${formatCurrency(inc)}`);
+        }
+
+        function recalcBudgetPlan() {
+            const monthKey = document.getElementById('budget-month-picker').value || getCurrentMonthKey();
+            const initialBalance = Number(document.getElementById('budget-initial-balance').value) || 0;
+            const monthlyIncome = Number(document.getElementById('budget-monthly-income').value) || 0;
+            const weeklyPlan = Number(document.getElementById('budget-weekly-plan').value) || 0;
+            const weeksCount = Number(document.getElementById('budget-weeks-count').value) || 4;
+            const extraBase = Number(document.getElementById('budget-extra-base').value) || 0;
+            const savingsTransfer = Number(document.getElementById('budget-savings-transfer').value) || 0;
+
+            const totalAvailable = initialBalance + monthlyIncome;
+            const totalWeekly = weeklyPlan * weeksCount;
+            const remainingBeforeSavings = totalAvailable - (totalWeekly + extraBase);
+
+            const overflowToExtra = remainingBeforeSavings > savingsTransfer
+                ? (remainingBeforeSavings - savingsTransfer)
+                : 0;
+            const finalExtraBudget = extraBase + overflowToExtra;
+            const totalSpendable = totalWeekly + finalExtraBudget;
+            const actualSpent = getMonthActualExpense(monthKey);
+            const remainingSpendable = totalSpendable - actualSpent;
+
+            document.getElementById('budget-total-available').textContent = formatCurrency(totalAvailable);
+            document.getElementById('budget-weekly-total-label').textContent = formatCurrency(totalWeekly);
+            document.getElementById('budget-extra-base-label').textContent = formatCurrency(extraBase);
+
+            const remEl = document.getElementById('budget-remaining-before-savings');
+            remEl.textContent = formatCurrency(remainingBeforeSavings);
+            remEl.className = remainingBeforeSavings >= 0 ? 'text-emerald-700' : 'text-rose-600';
+
+            const noteEl = document.getElementById('budget-savings-status-note');
+            if (remainingBeforeSavings < 0) {
+                noteEl.textContent = `Cảnh báo: Chi tiêu dự kiến đang vượt tổng nguồn tiền ${formatCurrency(Math.abs(remainingBeforeSavings))}.`;
+                noteEl.className = 'text-[11px] text-rose-600 font-semibold';
+            } else if (savingsTransfer > remainingBeforeSavings) {
+                noteEl.textContent = `Lưu ý: Tiền tiết kiệm đang lớn hơn số dư còn lại ${formatCurrency(savingsTransfer - remainingBeforeSavings)}.`;
+                noteEl.className = 'text-[11px] text-amber-700 font-semibold';
+            } else {
+                noteEl.textContent = `Phần dư sau tiết kiệm (${formatCurrency(overflowToExtra)}) đã tự động cộng vào Chi tiêu ngoài.`;
+                noteEl.className = 'text-[11px] text-emerald-800 font-medium';
+            }
+
+            document.getElementById('res-weekly-formula').textContent = `${formatCurrency(weeklyPlan)}/tuần × ${weeksCount} tuần`;
+            document.getElementById('res-weekly-budget').textContent = formatCurrency(totalWeekly);
+
+            document.getElementById('res-extra-formula').textContent = `Gốc ${formatCurrency(extraBase)} + Dư tự chuyển ${formatCurrency(overflowToExtra)}`;
+            document.getElementById('res-extra-budget').textContent = formatCurrency(finalExtraBudget);
+
+            document.getElementById('res-savings-budget').textContent = formatCurrency(savingsTransfer);
+            document.getElementById('res-total-spendable').textContent = formatCurrency(totalSpendable);
+            document.getElementById('res-actual-spent').textContent = formatCurrency(actualSpent);
+
+            const pct = totalSpendable > 0 ? Math.min(Math.round((actualSpent / totalSpendable) * 100), 100) : 0;
+            const bar = document.getElementById('res-spend-progress-bar');
+            bar.style.width = `${pct}%`;
+            bar.className = `h-full rounded-full transition-all ${actualSpent > totalSpendable ? 'bg-rose-600' : 'bg-indigo-600'}`;
+
+            const remSpendEl = document.getElementById('res-remaining-spendable');
+            remSpendEl.textContent = remainingSpendable >= 0
+                ? `Còn được chi: ${formatCurrency(remainingSpendable)} (${100 - pct}%)`
+                : `Đã chi vượt ngân sách: ${formatCurrency(Math.abs(remainingSpendable))}`;
+            remSpendEl.className = `text-[11px] font-semibold text-right ${remainingSpendable >= 0 ? 'text-slate-600' : 'text-rose-600'}`;
+        }
+
+        function saveCurrentMonthBudget(notify = false) {
+            const monthKey = document.getElementById('budget-month-picker').value || getCurrentMonthKey();
+            const prev = appData.monthlyBudgets[monthKey] || {};
+            appData.monthlyBudgets[monthKey] = {
+                ...prev,
+                initialBalance: Number(document.getElementById('budget-initial-balance').value) || 0,
+                monthlyIncome: Number(document.getElementById('budget-monthly-income').value) || 0,
+                weeklyPlan: Number(document.getElementById('budget-weekly-plan').value) || 0,
+                weeksCount: Number(document.getElementById('budget-weeks-count').value) || 4,
+                extraBase: Number(document.getElementById('budget-extra-base').value) || 0,
+                savingsTransfer: Number(document.getElementById('budget-savings-transfer').value) || 0
+            };
+            saveData();
+            if (notify) showToast(`Đã lưu kế hoạch phân bổ tháng ${monthKey}!`);
+        }
+
+        function commitMonthlySavingsToVault() {
+            const monthKey = document.getElementById('budget-month-picker').value || getCurrentMonthKey();
+            saveCurrentMonthBudget(false);
+            const plan = appData.monthlyBudgets[monthKey];
+            const transferAmt = Number(plan.savingsTransfer) || 0;
+
+            const prevCommitted = plan.savingsCommitted ? (Number(plan.committedAmount) || 0) : 0;
+            const diff = transferAmt - prevCommitted;
+
+            appData.savingsTotal = Math.max(0, (Number(appData.savingsTotal) || 0) + diff);
+            plan.savingsCommitted = true;
+            plan.committedAmount = transferAmt;
+
+            saveData();
+            renderBudgetPlanner();
+            renderDashboard();
+            showToast(`Đã chốt ${formatCurrency(transferAmt)} vào Quỹ Tiết Kiệm!`);
+        }
+
+        function adjustSavingsVault(mode) {
+            const input = document.getElementById('savings-direct-input');
+            const val = Number(input.value);
+            if (isNaN(val) || val < 0 || (mode !== 'set' && val === 0)) {
+                showToast('Vui lòng nhập số tiền hợp lệ!', 'error');
+                return;
+            }
+            const current = Number(appData.savingsTotal) || 0;
+            if (mode === 'add') appData.savingsTotal = current + val;
+            if (mode === 'sub') appData.savingsTotal = Math.max(0, current - val);
+            if (mode === 'set') appData.savingsTotal = val;
+
+            input.value = '';
+            saveData();
+            renderBudgetPlanner();
+            renderDashboard();
+            showToast('Đã cập nhật số dư Quỹ Tiết Kiệm!');
+        }
+
+        // ==================== TAB 7: DEBT & RECEIVABLES TRACKER ====================
+        function autoDetectDebtFromExpense(exp) {
+            if (!exp || !exp.note) return false;
+            const noteLower = exp.note.toLowerCase();
+            const isOwedToMe = /(cho .* vay|trả hộ|ứng hộ|nợ tôi|cho mượn)/i.test(noteLower);
+            const isIOwe = /(vay của|nợ anh|nợ chị|nợ bạn|mượn của|trả nợ)/i.test(noteLower);
+
+            if (!isOwedToMe && !isIOwe) return false;
+            const alreadyLinked = (appData.debts || []).some(d => d.sourceExpenseId === exp.id);
+            if (alreadyLinked) return false;
+
+            appData.debts.push({
+                id: 'debt_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                type: isOwedToMe ? 'owed_to_me' : 'i_owe',
+                person: exp.note.slice(0, 35),
+                amount: Number(exp.amount) || 0,
+                date: exp.date,
+                note: `[Từ sổ chi tiêu] ${exp.note}`,
+                settled: false,
+                sourceExpenseId: exp.id
+            });
+            return true;
+        }
+
+        function scanDebtsFromExpenses() {
+            let addedCount = 0;
+            appData.expenses.forEach(exp => {
+                if (autoDetectDebtFromExpense(exp)) addedCount++;
+            });
+            saveData();
+            renderDebts();
+            renderDashboard();
+            if (addedCount > 0) {
+                showToast(`Đã tự động trích xuất ${addedCount} khoản công nợ từ sổ chi tiêu!`);
+            } else {
+                showToast('Không tìm thấy khoản vay/nợ mới nào trong sổ chi tiêu.', 'info');
+            }
+        }
+
+        function renderDebts() {
+            const debts = appData.debts || [];
+            const active = debts.filter(d => !d.settled);
+            const iOweAll = debts.filter(d => d.type === 'i_owe').sort((a, b) => Number(a.settled) - Number(b.settled) || new Date(b.date) - new Date(a.date));
+            const owedToMeAll = debts.filter(d => d.type === 'owed_to_me').sort((a, b) => Number(a.settled) - Number(b.settled) || new Date(b.date) - new Date(a.date));
+
+            const iOweActiveSum = active.filter(d => d.type === 'i_owe').reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const owedToMeActiveSum = active.filter(d => d.type === 'owed_to_me').reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const net = owedToMeActiveSum - iOweActiveSum;
+
+            document.getElementById('debt-kpi-i-owe').textContent = formatCurrency(iOweActiveSum);
+            document.getElementById('debt-kpi-owed-to-me').textContent = formatCurrency(owedToMeActiveSum);
+            const netEl = document.getElementById('debt-kpi-net');
+            netEl.textContent = (net >= 0 ? '+' : '-') + formatCurrency(Math.abs(net));
+            netEl.className = `text-2xl font-bold mt-2 ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+            document.getElementById('i-owe-badge').textContent = `${active.filter(d => d.type === 'i_owe').length} khoản chưa trả`;
+            document.getElementById('owed-to-me-badge').textContent = `${active.filter(d => d.type === 'owed_to_me').length} khoản chưa thu`;
+
+            document.getElementById('list-i-owe').innerHTML = iOweAll.length
+                ? iOweAll.map(d => createDebtCardHTML(d)).join('')
+                : `<div class="bg-white rounded-2xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-400">Bạn không có khoản nợ nào.</div>`;
+
+            document.getElementById('list-owed-to-me').innerHTML = owedToMeAll.length
+                ? owedToMeAll.map(d => createDebtCardHTML(d)).join('')
+                : `<div class="bg-white rounded-2xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-400">Chưa có ai nợ bạn.</div>`;
+
+            lucide.createIcons();
+        }
+
+        function createDebtCardHTML(d) {
+            const isIOwe = d.type === 'i_owe';
+            return `
+                <div class="bg-white rounded-2xl border ${d.settled ? 'border-slate-200 opacity-65' : (isIOwe ? 'border-rose-200' : 'border-indigo-200')} p-4 shadow-2xs flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sm text-slate-900 ${d.settled ? 'line-through' : ''}">${escapeHTML(d.person)}</span>
+                            <span class="text-[11px] text-slate-400">${formatDateVN(d.date)}</span>
+                            ${d.settled ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Đã tất toán</span>' : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">${escapeHTML(d.note)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm sm:text-base font-bold whitespace-nowrap ${d.settled ? 'text-slate-400' : (isIOwe ? 'text-rose-600' : 'text-indigo-600')}">
+                            ${formatCurrency(d.amount)}
+                        </span>
+                        <button onclick="toggleDebtSettled('${d.id}')" title="${d.settled ? 'Mở lại khoản nợ' : 'Đánh dấu đã trả xong'}" class="p-1.5 rounded-lg ${d.settled ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openDebtModal('${d.type}', '${d.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg hover:bg-slate-100">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="deleteDebt('${d.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openDebtModal(defaultType = 'i_owe', debtId = null) {
+            document.getElementById('form-debt').reset();
+            document.getElementById('debt-id').value = '';
+            document.getElementById('debt-type').value = defaultType;
+            document.getElementById('debt-date').value = getTodayStr();
+
+            if (debtId) {
+                const d = (appData.debts || []).find(item => item.id === debtId);
+                if (!d) return;
+                document.getElementById('modal-debt-title').textContent = 'Chỉnh sửa khoản công nợ';
+                document.getElementById('debt-id').value = d.id;
+                document.getElementById('debt-type').value = d.type;
+                document.getElementById('debt-person').value = d.person;
+                document.getElementById('debt-amount').value = d.amount;
+                document.getElementById('debt-date').value = d.date;
+                document.getElementById('debt-note').value = d.note;
+            } else {
+                document.getElementById('modal-debt-title').textContent = defaultType === 'i_owe' ? 'Ghi khoản Tôi đang nợ' : 'Ghi khoản Ai đang nợ tôi';
+            }
+            openModal('modal-debt');
+        }
+
+        function saveDebt(e) {
+            e.preventDefault();
+            const id = document.getElementById('debt-id').value;
+            const payload = {
+                id: id || 'debt_' + Date.now(),
+                type: document.getElementById('debt-type').value,
+                person: document.getElementById('debt-person').value.trim(),
+                amount: Number(document.getElementById('debt-amount').value) || 0,
+                date: document.getElementById('debt-date').value,
+                note: document.getElementById('debt-note').value.trim(),
+                settled: false
+            };
+
+            if (id) {
+                const idx = appData.debts.findIndex(d => d.id === id);
+                if (idx !== -1) {
+                    payload.settled = appData.debts[idx].settled;
+                    appData.debts[idx] = payload;
+                }
+                showToast('Đã cập nhật khoản công nợ!');
+            } else {
+                appData.debts.push(payload);
+                showToast('Đã thêm khoản công nợ mới!');
+            }
+
+            saveData();
+            closeModal('modal-debt');
+            renderDebts();
+            renderDashboard();
+        }
+
+        function toggleDebtSettled(id) {
+            const d = (appData.debts || []).find(item => item.id === id);
+            if (!d) return;
+            d.settled = !d.settled;
+            saveData();
+            renderDebts();
+            renderDashboard();
+            showToast(d.settled ? 'Đã đánh dấu tất toán xong!' : 'Đã mở lại khoản công nợ.');
+        }
+
+        function deleteDebt(id) {
+            appData.debts = (appData.debts || []).filter(d => d.id !== id);
+            saveData();
+            renderDebts();
+            renderDashboard();
+            showToast('Đã xóa khoản công nợ.', 'info');
+        }
+
+        // ==================== TAB 2: ADD / EDIT CLASS ====================
         function addStudentRowToClass(student = null) {
             const st = student || {
                 id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -2014,7 +2715,6 @@
 
             document.getElementById('session-fee').value = getEffectiveClassFee(cls);
 
-            // Auto-fill time based on selected date's day of week
             const dStr = targetDateStr || document.getElementById('session-date').value;
             if (dStr && cls.schedule) {
                 const dayNum = new Date(dStr + 'T00:00:00').getDay();
@@ -2445,10 +3145,6 @@
             renderCalendarView();
         }
 
-        /**
-         * Build all calendar events (recorded sessions + recurring scheduled classes for upcoming/current days)
-         * for a specific YYYY-MM-DD date string.
-         */
         function getEventsForDate(dateStr) {
             const targetDate = new Date(dateStr + 'T00:00:00');
             const today = new Date();
@@ -2457,7 +3153,6 @@
 
             const events = [];
 
-            // 1. Recorded sessions (completed or planned or rescheduled) on this date
             const daySessions = appData.sessions.filter(s => s.date === dateStr);
             daySessions.forEach(s => {
                 const cls = appData.classes.find(c => c.id === s.classId) || { name: 'Lớp học', classType: 'uniform' };
@@ -2469,7 +3164,6 @@
                 });
             });
 
-            // 2. Recurring fixed schedule for active classes (only from today onwards if not already logged or moved away)
             if (targetDate >= today) {
                 appData.classes.filter(c => c.status === 'active').forEach(cls => {
                     const matchedSlot = (cls.schedule || []).find(sc => sc.day === dayOfWeek);
@@ -2488,7 +3182,6 @@
                 });
             }
 
-            // Sort by time ascending
             events.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
             return events;
         }
@@ -2510,7 +3203,6 @@
             const firstDayOfMonth = new Date(year, month, 1);
             const lastDayOfMonth = new Date(year, month + 1, 0);
 
-            // Convert JS getDay() (Sun=0..Sat=6) to Monday-first index (Mon=0..Sun=6)
             const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
             const totalDaysInMonth = lastDayOfMonth.getDate();
             const totalCells = Math.ceil((startOffset + totalDaysInMonth) / 7) * 7;
@@ -2737,7 +3429,6 @@
                             </div>
                         `;
                     } else {
-                        // Recurring fixed schedule item
                         return `
                             <div class="p-4 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
@@ -2797,6 +3488,9 @@
                         imported.classes = imported.classes.map(c => ({ classType: 'uniform', students: [], schedule: [], ...c }));
                         imported.sessions = imported.sessions.map(s => ({ studentRecords: [], links: [], files: [], ...s }));
                         imported.expenses = imported.expenses || [];
+                        imported.savingsTotal = Number(imported.savingsTotal) || 0;
+                        imported.monthlyBudgets = imported.monthlyBudgets || {};
+                        imported.debts = imported.debts || [];
                         appData = imported;
                         saveData();
                         renderDashboard();
@@ -2804,6 +3498,9 @@
                         populateClassFilters();
                         renderSessions();
                         renderCalendarView();
+                        renderExpenseTracker();
+                        renderBudgetPlanner();
+                        renderDebts();
                         showToast('Khôi phục dữ liệu từ tệp thành công!');
                     } else {
                         showToast('Tệp JSON không đúng định dạng của EduFlow!', 'error');
@@ -2823,6 +3520,9 @@
             populateClassFilters();
             renderSessions();
             renderCalendarView();
+            renderExpenseTracker();
+            renderBudgetPlanner();
+            renderDebts();
             lucide.createIcons();
         });
     </script>
